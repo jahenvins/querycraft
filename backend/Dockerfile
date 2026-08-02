@@ -17,4 +17,7 @@ COPY --from=build /app/publish .
 
 EXPOSE 8080
 
+ENV ASPNETCORE_ENVIRONMENT=Production
+ENV DOTNET_USE_POLLING_FILE_WATCHER=false
+
 ENTRYPOINT ["dotnet", "QueryCraft.dll"]
