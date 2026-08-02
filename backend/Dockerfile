@@ -6,4 +6,4 @@ COPY . .
 
 EXPOSE 8080
 
-ENTRYPOINT ["dotnet", "QueryCraft.API.dll"]
+ENTRYPOINT ["dotnet", "QueryCraft.dll"]
