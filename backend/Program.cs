@@ -18,15 +18,17 @@ builder.Services.AddSingleton<SqlGeneratorService>();
 
 builder.Services.AddCors(options =>
 {
-    options.AddDefaultPolicy(policy =>
-        policy.WithOrigins("http://localhost:5173")
+    options.AddPolicy("AllowNetlify", policy =>
+    {
+        policy.WithOrigins("https://query-craft.netlify.app")
               .AllowAnyHeader()
-              .AllowAnyMethod());
+              .AllowAnyMethod();
+    });
 });
 
 var app = builder.Build();
 
-app.UseCors();
+app.UseCors("AllowNetlify");
 app.UseSwagger();
 app.UseSwaggerUI(o =>
 {
