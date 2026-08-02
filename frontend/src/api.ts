@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "https://querycraft-4.onrender.com/generate-sql";
+const BASE_URL = "https://querycraft-4.onrender.com";
 
 export interface GenerateSqlRequest {
   description: string;
