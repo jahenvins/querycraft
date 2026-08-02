@@ -1,0 +1,24 @@
+import axios from "axios";
+
+const BASE_URL = "http://localhost:5000";
+
+export interface GenerateSqlRequest {
+  description: string;
+  tableHint?: string;
+  dialect: string;
+}
+
+export interface GenerateSqlResponse {
+  sql: string;
+  explanation: string;
+}
+
+export async function generateSql(
+  payload: GenerateSqlRequest
+): Promise<GenerateSqlResponse> {
+  const { data } = await axios.post<GenerateSqlResponse>(
+    `${BASE_URL}/generate-sql`,
+    payload
+  );
+  return data;
+}

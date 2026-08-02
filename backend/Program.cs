@@ -1,0 +1,39 @@
+using QueryCraft.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(o =>
+{
+    o.SwaggerDoc("v1", new()
+    {
+        Title = "QueryCraft",
+        Version = "v1",
+        Description = "AI SQL Generator — ASP.NET Core 8 + Semantic Kernel + Ollama (qwen2.5:3b)"
+    });
+});
+
+builder.Services.AddSingleton<SqlGeneratorService>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
+
+var app = builder.Build();
+
+app.UseCors();
+app.UseSwagger();
+app.UseSwaggerUI(o =>
+{
+    o.SwaggerEndpoint("/swagger/v1/swagger.json", "QueryCraft v1");
+    o.RoutePrefix = "swagger";
+});
+
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
