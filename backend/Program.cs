@@ -1,5 +1,5 @@
 using QueryCraft.Services;
-
+Environment.SetEnvironmentVariable("DOTNET_USE_POLLING_FILE_WATCHER", "false");
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
